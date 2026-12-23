@@ -1,0 +1,68 @@
+export type Language = "en" | "ar";
+export const copy = {
+  en: {
+    selected: "Selected", work: "Work.", brand: "Selected Work",
+    overline: "Digital products for real businesses",
+    intro: "A curated collection of websites, stores, platforms and interactive experiences built by ICC.",
+    browse: "Explore our work", projects: "Selected Projects", project: "projects", sectors: "Industries",
+    collections: "Explore by industry", collectionIntro: "Discover the brands and digital experiences in each collection.",
+    explore: "Explore collection", close: "Close", share: "Share collection", copied: "Link copied",
+    copyFallback: "Copy this collection link", visit: "Explore project", openProject: "opens project in a new tab",
+    contact: "Let's build something.", contactText: "Talk to ICC about your next digital project.",
+    call: "Call", whatsapp: "WhatsApp", company: "Explore ICC", pause: "Pause", play: "Play",
+    pauseMotion: "Pause all animations", playMotion: "Resume animations",
+    backToTop: "ICC Selected Work — back to top", switchLanguage: "عرض باللغة العربية",
+    choose: "Select a project to explore its website or demo.",
+  },
+  ar: {
+    selected: "مختارات", work: "من أعمالنا", brand: "مختارات من أعمالنا",
+    overline: "حلول رقمية لأعمال حقيقية",
+    intro: "مجموعة مختارة من المواقع والمتاجر والمنصات والتجارب التفاعلية التي طورتها ICC.",
+    browse: "استكشف أعمالنا", projects: "مشروعًا مختارًا", project: "مشاريع", sectors: "قطاعات",
+    collections: "استكشف حسب القطاع", collectionIntro: "تعرّف على العلامات التجارية والتجارب الرقمية في كل مجموعة.",
+    explore: "استكشف المجموعة", close: "إغلاق", share: "مشاركة المجموعة", copied: "تم نسخ الرابط",
+    copyFallback: "انسخ رابط المجموعة", visit: "استكشف المشروع", openProject: "يفتح المشروع في تبويب جديد",
+    contact: "لنبدأ مشروعًا جديدًا.", contactText: "تواصل مع ICC لمناقشة مشروعك الرقمي القادم.",
+    call: "اتصال", whatsapp: "واتساب", company: "تعرّف على ICC", pause: "إيقاف", play: "تشغيل",
+    pauseMotion: "إيقاف جميع الحركات", playMotion: "استئناف الحركات",
+    backToTop: "ICC — العودة إلى الأعلى", switchLanguage: "View in English",
+    choose: "اختر مشروعًا لاستكشاف الموقع أو النسخة التجريبية.",
+  },
+} as const;
+const categoriesAR: Record<string, { label: string; eyebrow: string }> = {
+  "food-hospitality": { label: "المطاعم والضيافة", eyebrow: "مطاعم · مقاهٍ · خدمات ضيافة" },
+  "retail-commerce": { label: "التجزئة والتجارة", eyebrow: "متاجر · بقالة · حلويات" },
+  education: { label: "التعليم والتدريب", eyebrow: "أكاديميات · دورات · تقنيات التعليم" },
+  "architecture-build": { label: "العمارة والإبداع", eyebrow: "تصميم معماري · مواد · إعلام" },
+  "business-systems": { label: "العقارات والمنصات", eyebrow: "عقارات · إدارة علاقات العملاء" },
+  "games-interactive": { label: "الألعاب والتفاعل", eyebrow: "ألعاب جماعية · ألعاب ورق" },
+};
+const projectsAR: Record<string, { name: string; descriptor: string }> = {
+  "la-rotunda": { name: "La Rotunda", descriptor: "منصة مطعم متكاملة" },
+  bunzzz: { name: "BUNZZZ", descriptor: "تجربة طلب الطعام" },
+  taiba: { name: "مطعم طيبة", descriptor: "قائمة طعام رقمية وسلة طلبات" },
+  "set-el-sham": { name: "ست الشام", descriptor: "منصة طلبات المطعم" },
+  "qasr-el-salam": { name: "قصر السلام", descriptor: "قائمة طعام تفاعلية" },
+  "qahwa-x": { name: "قهوة X", descriptor: "تجربة رقمية لعلامة قهوة" },
+  "sabry-afandi": { name: "صبري أفندي", descriptor: "موقع تعريفي للمطعم" },
+  caterserv: { name: "CaterServ", descriptor: "موقع خدمات الضيافة" },
+  "ali-baba": { name: "حلويات علي بابا", descriptor: "متجر حلويات ثنائي اللغة" },
+  "cova-mart": { name: "COVA Mart", descriptor: "متجر إلكتروني للبقالة" },
+  fiqh: { name: "فقه العلاقات", descriptor: "منصة تعليمية عربية" },
+  ghayah: { name: "أكاديمية غاية", descriptor: "أكاديمية تدريب" },
+  ica: { name: "ICA Academy", descriptor: "أكاديمية تكنولوجيا" },
+  "two-concepts": { name: "2Concepts Architecture", descriptor: "معرض أعمال معماري" },
+  doors: { name: "DOORS", descriptor: "تصميم الضيافة" },
+  "new-concrete": { name: "New Concrete", descriptor: "أنظمة وحلول خرسانية" },
+  "a-plus-aura": { name: "A Plus Aura", descriptor: "شركة إنتاج إعلامي" },
+  remax: { name: "RE/MAX In Town", descriptor: "منصة عقارات وإدارة فرق" },
+  "real-estate-crm": { name: "Real Estate CRM", descriptor: "منصة إدارة مبيعات العقارات" },
+  ludo: { name: "Ludo 3D Multiplayer", descriptor: "لعبة ثلاثية الأبعاد متعددة اللاعبين" },
+  shafra: { name: "شفرة 15", descriptor: "لعبة ورق عربية أونلاين" },
+};
+export function categoryText<T extends {id: string; label: string; eyebrow: string}>(item: T, lang: Language) {
+  return lang === "ar" ? { ...item, ...categoriesAR[item.id] } : item;
+}
+export function projectText<T extends {id: string; name: string; descriptor: string}>(item: T, lang: Language) {
+  return lang === "ar" ? { ...item, ...projectsAR[item.id] } : item;
+}

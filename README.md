@@ -1,23 +1,32 @@
 # ICC Selected Work
 
-A curated, motion-led showcase of selected digital work by **ICC — IO Code Company**.
+A bilingual, logo-first portfolio by **ICC — IO Code Company**, containing 21 selected projects across 6 industries.
 
-## Live experience
+## Run locally
 
-[View ICC Selected Work](https://icc-selected-work.vercel.app/)
+```sh
+npm ci
+npm run dev
+npm run build
+```
 
-## Highlights
+## Features
 
-- 21 live projects across 6 focused collections
-- Smooth looping project marquees
-- Animated category reveals and project-card fan layouts
-- Responsive experience for mobile, tablet, and desktop
-- Accessible motion controls and reduced-motion support
+- One client logo per slide; smooth right-to-left looping carousel.
+- Compact responsive collection cards with original brand artwork, no mockups.
+- English/Arabic with RTL layout and language retained in shared URLs.
+- Direct collection links (for example, `/?collection=retail-commerce&lang=ar`).
+- Share/copy collection URL with a selectable-link fallback.
+- Pause control with stored preference, system reduced-motion default, and off-screen/hidden-tab animation suspension.
+- Open Graph / Twitter metadata and branded sharing image.
 
-## Built with
+## Maintain the portfolio
 
-React, TypeScript, Vite, Motion, and Lucide React.
+- `src/data/projects.ts`: categories, project names, links and logo assets.
+- `src/data/translations.ts`: English and Arabic interface text and translations.
+- `src/components/`: independent interface components.
+- `src/hooks/`: URL state and motion preferences.
 
----
+Update the absolute social preview URL in `index.html` if the production hostname changes.
 
-[Explore ICC](https://www.icc-collab.com/) · [WhatsApp](https://wa.me/201034250425)
+[Live portfolio](https://icc-selected-work.vercel.app/) · [ICC](https://www.icc-collab.com/) · [WhatsApp](https://wa.me/201034250425)
