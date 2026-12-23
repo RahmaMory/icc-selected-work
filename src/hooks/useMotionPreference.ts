@@ -23,11 +23,12 @@ export function useMotionPreference() {
       document.removeEventListener("visibilitychange", onVisible);
     };
   }, []);
-  const paused = manual ?? system;
+  const paused = system || manual === true;
   const toggle = () => {
+    if (system) return;
     const next = !paused;
     setManual(next);
     try { localStorage.setItem(STORAGE_KEY, String(next)); } catch { /* storage unavailable */ }
   };
-  return { paused, hidden, toggle };
+  return { paused, hidden, toggle, systemReduced: system };
 }

@@ -3,8 +3,8 @@ import type { Category } from "../data/projects";
 import { categoryText, copy, type Language } from "../data/translations";
 import { LogoCarousel } from "./LogoCarousel";
 
-export function CategoryCard({ category, language, paused, onOpen }: {
-  category: Category; language: Language; paused: boolean;
+export function CategoryCard({ category, index, language, paused, onOpen }: {
+  category: Category; index: number; language: Language; paused: boolean;
   onOpen: (category: Category, trigger: HTMLButtonElement) => void;
 }) {
   const item = categoryText(category, language);
@@ -16,7 +16,7 @@ export function CategoryCard({ category, language, paused, onOpen }: {
       <span className="category-eyebrow">{item.eyebrow}</span>
       <span className="category-count">{category.projects.length} {t.project}</span>
     </span>
-    <LogoCarousel category={category} paused={paused}/>
+    <LogoCarousel category={category} index={index} paused={paused}/>
     <span className="category-bottom">
       <span className="category-title">{item.label}</span>
       <span className="category-arrow" aria-hidden="true"><ArrowUpRight size={20}/></span>

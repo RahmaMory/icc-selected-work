@@ -12,12 +12,12 @@ npm run build
 
 ## Features
 
-- One client logo per slide; smooth right-to-left looping carousel.
+- One client logo per slide; smooth staggered right-to-left carousel (2.5s hold / 0.7s slide).
 - Compact responsive collection cards with original brand artwork, no mockups.
 - English/Arabic with RTL layout and language retained in shared URLs.
 - Direct collection links (for example, `/?collection=retail-commerce&lang=ar`).
 - Share/copy collection URL with a selectable-link fallback.
-- Pause control with stored preference, system reduced-motion default, and off-screen/hidden-tab animation suspension.
+- Compact footer motion control with stored preference, system reduced-motion support, hover/focus pause, staggered carousel timing and off-screen/hidden-tab suspension.
 - Open Graph / Twitter metadata and branded sharing image.
 
 ## Maintain the portfolio

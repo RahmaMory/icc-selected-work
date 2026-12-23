@@ -1,6 +1,6 @@
-import { ArrowUpRight, Globe2, MessageCircle, Phone } from "lucide-react";
+import { ArrowUpRight, Globe2, MessageCircle, Phone, Pause, Play } from "lucide-react";
 import { copy, type Language } from "../data/translations";
-export function Contact({language}: {language: Language}) {
+export function Contact({language, paused, systemReduced, onToggle}: {language: Language; paused: boolean; systemReduced: boolean; onToggle: () => void}) {
   const t = copy[language];
   return <>
     <section className="contact-band wrap">
@@ -14,7 +14,16 @@ export function Contact({language}: {language: Language}) {
     </section>
     <footer className="site-footer wrap">
       <span>© {new Date().getFullYear()} ICC — IO Code Company</span>
-      <a href="https://www.icc-collab.com/" target="_blank" rel="noopener noreferrer"><Globe2 size={16}/>{t.company}<ArrowUpRight size={14}/></a>
+      <div className="footer-actions">
+        <button className="footer-motion" type="button" onClick={onToggle}
+          disabled={systemReduced} aria-pressed={paused}
+          title={systemReduced ? t.systemReduced : paused ? t.playMotion : t.pauseMotion}
+          aria-label={systemReduced ? t.systemReduced : paused ? t.playMotion : t.pauseMotion}>
+          {paused ? <Play size={15}/> : <Pause size={15}/>}
+          <span>{systemReduced ? t.systemReduced : paused ? t.playMotion : t.pauseMotion}</span>
+        </button>
+        <a href="https://www.icc-collab.com/" target="_blank" rel="noopener noreferrer"><Globe2 size={16}/>{t.company}<ArrowUpRight size={14}/></a>
+      </div>
     </footer>
   </>;
 }
