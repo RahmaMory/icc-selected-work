@@ -6,7 +6,7 @@ export function Contact({language, paused, systemReduced, onToggle}: {language: 
     <section className="contact-band wrap">
       <div><h2>{t.contact}</h2><p>{t.contactText}</p></div>
       <div className="contact-actions">
-        <a className="contact-primary" href="https://wa.me/201034250425" target="_blank" rel="noopener noreferrer">
+        <a className="contact-primary" href={`https://wa.me/201034250425?text=${encodeURIComponent(t.whatsappMessage)}`} target="_blank" rel="noopener noreferrer">
           <MessageCircle size={19}/>{t.whatsapp}<ArrowUpRight size={18}/>
         </a>
         <a className="control contact-phone" href="tel:+201034250425"><Phone size={17}/><span dir="ltr">+20 10 34250425</span></a>
