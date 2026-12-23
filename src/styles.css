@@ -153,11 +153,18 @@ svg { flex: none; }
   .language-toggle { padding-inline: .55rem; }
   .language-toggle svg { display: none; }
   .hero h1 { font-size: clamp(2.8rem, 13.1vw, 4.5rem); }
-  .category-grid { grid-template-columns: 1fr; gap: .75rem; }
-  .category-card { grid-template-rows: auto 92px auto auto; padding: .8rem; gap: .5rem; }
-  .logo-carousel { height: 92px; }
-  .logo-slide { padding: .3rem .7rem; }
-  .category-title { font-size: 1.26rem; }
+  .category-grid { grid-template-columns: 1fr; gap: 1rem; }
+  .category-card {
+    --mobile-logo-height: clamp(112px, 29.5vw, 125px);
+    grid-template-rows: auto var(--mobile-logo-height) auto auto;
+    padding: 1rem;
+    gap: .75rem;
+  }
+  .logo-carousel { height: var(--mobile-logo-height); }
+  .logo-slide { padding: .45rem .8rem; }
+  .category-title { font-size: clamp(1.25rem, 5.2vw, 1.375rem); }
+  .category-eyebrow, .category-count { font-size: .75rem; }
+  .category-action { font-size: .8rem; }
   .project-grid, .project-grid[data-count="2"], .project-grid[data-count="3"] { grid-template-columns: 1fr; max-width: 100%; gap: .75rem; }
   .project-visual { aspect-ratio: 2.1; padding: .55rem; }
   .site-footer { flex-direction: column; align-items: flex-start; }
