@@ -139,7 +139,10 @@ svg { flex: none; }
   .section-heading { gap: .45rem; }
   .collections { padding-block: .9rem 2.6rem; }
   .project-grid, .project-grid[data-count="3"] { grid-template-columns: repeat(2,minmax(0,1fr)); }
-  .contact-band { padding-block: 2rem; }
+  .contact-band { padding-block: 2rem; gap: 1.25rem; }
+  .contact-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; align-items: stretch; width: 100%; gap: .65rem; }
+  .contact-actions > a { width: 100%; min-width: 0; min-height: 48px; padding: .75rem .85rem; border-radius: .7rem; font-size: .87rem; gap: .55rem; }
+  .contact-phone { font-weight: 600; }
   .collection-header { align-items: flex-start; }
   .collection-controls .control span { display: none; }
   .collection-controls .control { min-width: 42px; padding: .55rem; }
@@ -168,8 +171,7 @@ svg { flex: none; }
   .project-grid, .project-grid[data-count="2"], .project-grid[data-count="3"] { grid-template-columns: 1fr; max-width: 100%; gap: .75rem; }
   .project-visual { aspect-ratio: 2.1; padding: .55rem; }
   .site-footer { flex-direction: column; align-items: flex-start; }
-  .contact-actions { width: 100%; }
-  .contact-phone { flex: 1; }
+  .contact-actions { grid-template-columns: minmax(0, 1fr); }
   .collection-heading h2 { font-size: 1.45rem; }
   .collection-heading .eyebrow { font-size: .67rem; }
 }
@@ -211,8 +213,11 @@ svg { flex: none; }
   .hero-intro > span { display: block; }
 }
 @media (max-width: 520px) {
-  .footer-actions { width: 100%; justify-content: space-between; gap: .25rem 1rem; }
-  .site-footer { gap: .25rem; }
+  .site-footer { gap: .65rem; padding-block: 1.25rem; }
+  .footer-actions { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; width: 100%; gap: .5rem .75rem; }
+  .footer-motion { min-width: 0; text-align: start; line-height: 1.4; }
+  .footer-motion span { overflow-wrap: anywhere; }
+  .site-footer a { min-height: 44px; justify-content: flex-end; white-space: nowrap; }
   .collection-dialog[open] .project-card:nth-child(n+5) { animation-delay: .26s; }
 }
 @media (prefers-reduced-motion: reduce) {
