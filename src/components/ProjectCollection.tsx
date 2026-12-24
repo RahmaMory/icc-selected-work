@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Check, Link2, X } from "lucide-react";
 import type { Category } from "../data/projects";
-import { categoryText, copy, projectText, type Language } from "../data/translations";
+import { categoryText, copy, projectText, selectedProjectsLabel, type Language } from "../data/translations";
 import { ProjectLogo } from "./ProjectLogo";
 
 export function ProjectCollection({ category, language, onClose }: {
@@ -35,6 +35,7 @@ export function ProjectCollection({ category, language, onClose }: {
         <div className="collection-heading">
           <span className="eyebrow">{item.eyebrow}</span>
           <h2 id="collection-title">{item.label}</h2>
+          <p>{selectedProjectsLabel(category.projects.length, language)}</p>
         </div>
         <div className="collection-controls">
           <button className="control share-button" onClick={share} type="button" title={shareStatus === "copied" ? t.copied : t.share} aria-label={shareStatus === "copied" ? t.copied : t.share}>

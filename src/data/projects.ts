@@ -96,3 +96,4 @@ export const categories: Category[] = [
   },
 ];
 
+export const totalProjects = categories.reduce((sum, category) => sum + category.projects.length, 0);

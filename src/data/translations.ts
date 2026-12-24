@@ -4,7 +4,7 @@ export const copy = {
     selected: "Selected", work: "Work.", brand: "Selected Work",
     overline: "Digital products for real businesses",
     intro: "A curated collection of websites, stores, platforms and interactive experiences built by ICC.",
-    browse: "Explore our work", projects: "Selected Projects",
+    browse: "Explore our work", projects: "Selected Projects", sectors: "Industries",
     collections: "Explore by industry", collectionIntro: "Discover the brands and digital experiences in each collection.",
     explore: "Explore collection", close: "Close", share: "Share collection", copied: "Link copied",
     copyFallback: "Copy this collection link", visit: "Explore project", openProject: "opens project in a new tab",
@@ -18,7 +18,7 @@ export const copy = {
     selected: "مختارات", work: "من أعمالنا", brand: "مختارات من أعمالنا",
     overline: "حلول رقمية لأعمال حقيقية",
     intro: "مجموعة مختارة من المواقع والمتاجر والمنصات والتجارب التفاعلية التي طورتها ICC.",
-    browse: "استكشف أعمالنا", projects: "مشاريع مختارة",
+    browse: "استكشف أعمالنا", projects: "مشروعًا مختارًا", sectors: "قطاعات",
     collections: "استكشف حسب القطاع", collectionIntro: "تعرّف على العلامات التجارية والتجارب الرقمية في كل مجموعة.",
     explore: "استكشف المجموعة", close: "إغلاق", share: "مشاركة المجموعة", copied: "تم نسخ الرابط",
     copyFallback: "انسخ رابط المجموعة", visit: "استكشف المشروع", openProject: "يفتح المشروع في تبويب جديد",
@@ -67,4 +67,11 @@ export function categoryText<T extends {id: string; label: string; eyebrow: stri
 }
 export function projectText<T extends {id: string; name: string; descriptor: string}>(item: T, lang: Language) {
   return lang === "ar" ? { ...item, ...projectsAR[item.id] } : item;
+}
+
+export function selectedProjectsLabel(count: number, language: Language) {
+  if (language === "en") return `${count} Selected Project${count === 1 ? "" : "s"}`;
+  if (count === 1) return "1 مشروع مختار";
+  if (count === 2) return "مشروعان مختاران";
+  return `${count} ${count <= 10 ? "مشاريع مختارة" : "مشروعًا مختارًا"}`;
 }
