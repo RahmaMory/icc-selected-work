@@ -1,6 +1,6 @@
 # ICC Selected Work
 
-A bilingual, logo-first portfolio by **ICC — IO Code Company**, containing 21 selected projects across 6 industries.
+A bilingual, logo-first portfolio by **ICC — IO Code Company**, showcasing selected projects by industry.
 
 ## Run locally
 
@@ -12,7 +12,7 @@ npm run build
 
 ## Features
 
-- One client logo per slide; smooth staggered right-to-left carousel (2.5s hold / 0.7s slide).
+- One client logo per slide (static for single-project collections); smooth staggered right-to-left carousel (2.5s hold / 0.7s slide).
 - Compact responsive collection cards with original brand artwork, no mockups.
 - English/Arabic with RTL layout and language retained in shared URLs.
 - Direct collection links (for example, `/?collection=retail-commerce&lang=ar`).

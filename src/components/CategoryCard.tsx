@@ -11,10 +11,9 @@ export function CategoryCard({ category, index, language, paused, onOpen }: {
   const t = copy[language];
   return <button type="button" className="category-card"
     aria-haspopup="dialog" onClick={event => onOpen(category, event.currentTarget)}
-    aria-label={`${item.label} — ${category.projects.length} ${t.project}`}>
+    aria-label={`${item.label} — ${t.explore}`}>
     <span className="category-top">
       <span className="category-eyebrow">{item.eyebrow}</span>
-      <span className="category-count">{category.projects.length} {t.project}</span>
     </span>
     <LogoCarousel category={category} index={index} paused={paused}/>
     <span className="category-bottom">

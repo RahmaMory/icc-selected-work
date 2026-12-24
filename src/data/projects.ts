@@ -19,7 +19,7 @@ export const categories: Category[] = [
   {
     id: "food-hospitality",
     label: "Food & Hospitality",
-    eyebrow: "Restaurants · Cafés · Catering",
+    eyebrow: "Restaurants · Cafés · Sweets · Catering",
     accent: "#ff6a3d",
     projects: [
       { id: "la-rotunda", name: "La Rotunda", url: "https://la-rotunda.vercel.app/ar", image: "/assets/la-rotunda.webp", descriptor: "Restaurant platform", initials: "LR" },
@@ -30,15 +30,15 @@ export const categories: Category[] = [
       { id: "qahwa-x", name: "Qahwa X", url: "https://www.qahwa-x.com/", image: "/assets/qahwa-x.svg", descriptor: "Coffee brand experience", initials: "QX" },
       { id: "sabry-afandi", name: "Sabry Afandi", url: "https://icc-dragos-presentation.vercel.app/sabry-afandi/index.html", image: "/assets/sabry-afandi.webp", descriptor: "Restaurant landing page", initials: "SA" },
       { id: "caterserv", name: "CaterServ", url: "https://rahmamory.github.io/catrserv-restaurant-website/", image: "/assets/caterserv.webp", descriptor: "Catering website", initials: "CS" },
+      { id: "ali-baba", name: "Ali Baba Pastry", url: "https://3libaba-desserts.com/", image: "/assets/ali-baba.webp", descriptor: "Bilingual sweets store", initials: "AB" },
     ],
   },
   {
     id: "retail-commerce",
     label: "Retail & Commerce",
-    eyebrow: "Shopping · Grocery · Sweets",
+    eyebrow: "Grocery · E-commerce",
     accent: "#c8ff58",
     projects: [
-      { id: "ali-baba", name: "Ali Baba Pastry", url: "https://3libaba-desserts.com/", image: "/assets/ali-baba.webp", descriptor: "Bilingual sweets store", initials: "AB" },
       { id: "cova-mart", name: "COVA Mart", url: "https://cova-mart.vercel.app/", image: "/assets/cova-mart.png", descriptor: "Grocery storefront", initials: "CM" },
     ],
   },
@@ -76,6 +76,15 @@ export const categories: Category[] = [
     ],
   },
   {
+    id: "healthcare-clinics",
+    label: "Healthcare & Clinics",
+    eyebrow: "Clinics · Appointments · Operations",
+    accent: "#42caba",
+    projects: [
+      { id: "dental-center", name: "Dental Center Management", url: "https://dental-center-demo-lilac.vercel.app/", image: "/assets/dental-center.svg", descriptor: "Clinic management & appointment booking demo", initials: "DC" },
+    ],
+  },
+  {
     id: "games-interactive",
     label: "Games & Interactive",
     eyebrow: "Multiplayer · Card Games",
@@ -86,6 +95,4 @@ export const categories: Category[] = [
     ],
   },
 ];
-
-export const totalProjects = categories.reduce((sum, category) => sum + category.projects.length, 0);
 

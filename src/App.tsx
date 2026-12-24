@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ArrowDown } from "lucide-react";
-import { categories, totalProjects } from "./data/projects";
+import { categories } from "./data/projects";
 import { copy } from "./data/translations";
 import { useMotionPreference } from "./hooks/useMotionPreference";
 import { usePortfolioLocation } from "./hooks/usePortfolioLocation";
@@ -40,7 +40,6 @@ export default function App() {
           <p>{t.intro}</p>
           <a className="primary-button" href="#collections">{t.browse}<ArrowDown size={18}/></a>
         </div>
-        <div className="mobile-stats"><strong>{totalProjects}</strong> {t.projects} <span>·</span> <strong>{categories.length}</strong> {t.sectors}</div>
       </section>
       <section className="collections wrap" id="collections" aria-labelledby="collections-title">
         <div className="section-heading"><h2 id="collections-title">{t.collections}</h2><p>{t.collectionIntro}</p></div>

@@ -4,7 +4,7 @@ export const copy = {
     selected: "Selected", work: "Work.", brand: "Selected Work",
     overline: "Digital products for real businesses",
     intro: "A curated collection of websites, stores, platforms and interactive experiences built by ICC.",
-    browse: "Explore our work", projects: "Selected Projects", project: "projects", sectors: "Industries",
+    browse: "Explore our work", projects: "Selected Projects",
     collections: "Explore by industry", collectionIntro: "Discover the brands and digital experiences in each collection.",
     explore: "Explore collection", close: "Close", share: "Share collection", copied: "Link copied",
     copyFallback: "Copy this collection link", visit: "Explore project", openProject: "opens project in a new tab",
@@ -18,7 +18,7 @@ export const copy = {
     selected: "مختارات", work: "من أعمالنا", brand: "مختارات من أعمالنا",
     overline: "حلول رقمية لأعمال حقيقية",
     intro: "مجموعة مختارة من المواقع والمتاجر والمنصات والتجارب التفاعلية التي طورتها ICC.",
-    browse: "استكشف أعمالنا", projects: "مشروعًا مختارًا", project: "مشاريع", sectors: "قطاعات",
+    browse: "استكشف أعمالنا", projects: "مشاريع مختارة",
     collections: "استكشف حسب القطاع", collectionIntro: "تعرّف على العلامات التجارية والتجارب الرقمية في كل مجموعة.",
     explore: "استكشف المجموعة", close: "إغلاق", share: "مشاركة المجموعة", copied: "تم نسخ الرابط",
     copyFallback: "انسخ رابط المجموعة", visit: "استكشف المشروع", openProject: "يفتح المشروع في تبويب جديد",
@@ -30,11 +30,12 @@ export const copy = {
   },
 } as const;
 const categoriesAR: Record<string, { label: string; eyebrow: string }> = {
-  "food-hospitality": { label: "المطاعم والضيافة", eyebrow: "مطاعم · مقاهٍ · خدمات ضيافة" },
-  "retail-commerce": { label: "التجزئة والتجارة", eyebrow: "متاجر · بقالة · حلويات" },
+  "food-hospitality": { label: "المطاعم والضيافة", eyebrow: "مطاعم · مقاهٍ · حلويات · خدمات ضيافة" },
+  "retail-commerce": { label: "التجزئة والتجارة", eyebrow: "بقالة · تجارة إلكترونية" },
   education: { label: "التعليم والتدريب", eyebrow: "أكاديميات · دورات · تقنيات التعليم" },
   "architecture-build": { label: "العمارة والإبداع", eyebrow: "تصميم معماري · مواد · إعلام" },
   "business-systems": { label: "العقارات والمنصات", eyebrow: "عقارات · إدارة علاقات العملاء" },
+  "healthcare-clinics": { label: "الرعاية الصحية والعيادات", eyebrow: "عيادات · مواعيد · إدارة التشغيل" },
   "games-interactive": { label: "الألعاب والتفاعل", eyebrow: "ألعاب جماعية · ألعاب ورق" },
 };
 const projectsAR: Record<string, { name: string; descriptor: string }> = {
@@ -57,6 +58,7 @@ const projectsAR: Record<string, { name: string; descriptor: string }> = {
   "a-plus-aura": { name: "A Plus Aura", descriptor: "شركة إنتاج إعلامي" },
   remax: { name: "RE/MAX In Town", descriptor: "منصة عقارات وإدارة فرق" },
   "real-estate-crm": { name: "Real Estate CRM", descriptor: "منصة إدارة مبيعات العقارات" },
+  "dental-center": { name: "نظام إدارة مركز الأسنان", descriptor: "عرض تجريبي لإدارة العيادات وحجز المواعيد" },
   ludo: { name: "Ludo 3D Multiplayer", descriptor: "لعبة ثلاثية الأبعاد متعددة اللاعبين" },
   shafra: { name: "شفرة 15", descriptor: "لعبة ورق عربية أونلاين" },
 };

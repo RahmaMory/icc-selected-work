@@ -52,7 +52,6 @@ svg { flex: none; }
 .hero-bottom p { color: var(--muted); line-height: 1.65; margin: 0; font-size: clamp(.95rem, 1.35vw, 1.08rem); max-width: 42rem; }
 .primary-button, .contact-primary { display: inline-flex; align-items: center; justify-content: center; gap: .8rem; background: var(--blue); color: #050d1c; font-weight: 750; padding: .85rem 1.15rem; min-height: 46px; border-radius: .7rem; white-space: nowrap; transition: background .2s; font-size: .87rem; }
 .primary-button:hover, .contact-primary:hover { background: var(--cyan); }
-.mobile-stats { display: none; }
 .collections { padding-block: 1.6rem 3.8rem; }
 .section-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; margin-bottom: 1.3rem; }
 .section-heading h2, .contact-band h2 { margin: 0; font-size: clamp(1.75rem, 3.1vw, 2.7rem); font-weight: 650; line-height: 1.15; letter-spacing: -.045em; }
@@ -67,7 +66,6 @@ svg { flex: none; }
 .category-card:focus-visible .logo-track { animation-play-state: paused !important; }
 .category-top { display: flex; justify-content: space-between; align-items: flex-start; gap: .5rem; min-width: 0; }
 .category-eyebrow { font-size: .7rem; font-weight: 600; color: var(--muted); line-height: 1.35; }
-.category-count { font-size: .7rem; font-weight: 650; color: var(--cyan); white-space: nowrap; }
 .logo-carousel { overflow: hidden; display: block; height: 116px; min-width: 0; border-radius: .7rem; background: #070b12; border: 1px solid #263749; direction: ltr; }
 .logo-track { display: flex; width: 100%; height: 100%; animation-timing-function: cubic-bezier(.6,.02,.21,.98); animation-iteration-count: infinite; animation-fill-mode: both; }
 .logo-slide { display: grid; place-items: center; flex: 0 0 100%; width: 100%; min-width: 0; height: 100%; padding: .35rem .8rem; }
@@ -95,10 +93,10 @@ svg { flex: none; }
 .collection-heading { min-width: 0; }
 .eyebrow { display: block; font-size: .75rem; font-weight: 650; color: var(--cyan); }
 .collection-heading h2 { margin: .4rem 0; font-size: clamp(1.5rem, 3.3vw, 2.75rem); line-height: 1.15; letter-spacing: -.045em; }
-.collection-heading p { margin: 0; font-size: .82rem; color: var(--muted); }
 .collection-controls { display: flex; align-items: center; gap: .5rem; flex: none; }
 .collection-instruction { color: var(--muted); margin: 1.2rem 0 .9rem; font-size: .86rem; }
 .project-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; align-items: stretch; }
+.project-grid[data-count="1"] { grid-template-columns: minmax(0, 1fr); max-width: 360px; margin-inline: auto; }
 .project-grid[data-count="2"] { grid-template-columns: repeat(2,minmax(0,1fr)); max-width: 720px; margin-inline: auto; }
 .project-grid[data-count="3"] { grid-template-columns: repeat(3,minmax(0,1fr)); max-width: 970px; margin-inline: auto; }
 .project-card { min-width: 0; display: flex; flex-direction: column; padding: .75rem; border: 1px solid var(--line); background: var(--panel); border-radius: .85rem; transition: border-color .2s, transform .2s; }
@@ -127,9 +125,6 @@ svg { flex: none; }
 }
 @media (max-width: 720px) {
   .header-status { display: none; }
-  .mobile-stats { display: flex; align-items: center; gap: .35rem; margin-top: 1.1rem; font-size: .82rem; color: var(--muted); }
-  .mobile-stats strong { color: var(--cyan); }
-  .mobile-stats span { margin-inline: .4rem; }
   .hero-company { display: none; }
   .hero { padding-block: 1.5rem 2rem; }
   .hero h1 { font-size: clamp(3rem, 12vw, 5.8rem); margin-block: 1.1rem 1.4rem; letter-spacing: -.07em; }
@@ -166,9 +161,9 @@ svg { flex: none; }
   .logo-carousel { height: var(--mobile-logo-height); }
   .logo-slide { padding: .45rem .8rem; }
   .category-title { font-size: clamp(1.25rem, 5.2vw, 1.375rem); }
-  .category-eyebrow, .category-count { font-size: .75rem; }
+  .category-eyebrow { font-size: .75rem; }
   .category-action { font-size: .8rem; }
-  .project-grid, .project-grid[data-count="2"], .project-grid[data-count="3"] { grid-template-columns: 1fr; max-width: 100%; gap: .75rem; }
+  .project-grid, .project-grid[data-count="1"], .project-grid[data-count="2"], .project-grid[data-count="3"] { grid-template-columns: 1fr; max-width: 100%; gap: .75rem; }
   .project-visual { aspect-ratio: 2.1; padding: .55rem; }
   .site-footer { flex-direction: column; align-items: flex-start; }
   .contact-actions { grid-template-columns: minmax(0, 1fr); }
@@ -193,6 +188,7 @@ svg { flex: none; }
 .collection-dialog[open] .project-card:nth-child(6) { animation-delay: .325s; }
 .collection-dialog[open] .project-card:nth-child(7) { animation-delay: .390s; }
 .collection-dialog[open] .project-card:nth-child(8) { animation-delay: .455s; }
+.collection-dialog[open] .project-card:nth-child(9) { animation-delay: .52s; }
 @keyframes project-enter { from { opacity: 0; transform: translate3d(0,20px,0) scale(.975); } to { opacity: 1; transform: translate3d(0,0,0) scale(1); } }
 .motion-paused .collection-dialog[open] .project-card { animation: none !important; }
 /* Keep outline letter strokes distinct even at display sizes. */
@@ -222,4 +218,23 @@ svg { flex: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-intro > span, .collection-dialog[open], .collection-dialog[open] .project-card { animation: none !important; }
+}
+
+/* Keep incomplete collection rows centered without oversized cards. */
+@media (min-width: 1280px) {
+  .category-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  .category-grid > .category-card { grid-column: span 2; }
+  .category-grid > .category-card:nth-last-child(3):nth-child(4n + 1) { grid-column: 2 / span 2; }
+  .category-title { font-size: clamp(1.14rem, 1.52vw, 1.35rem); }
+  .category-card { grid-template-rows: auto 116px 1fr auto; }
+}
+@media (min-width: 1001px) and (max-width: 1279px) {
+  .category-grid > .category-card:last-child:nth-child(3n + 1) { grid-column: 2; }
+}
+@media (min-width: 521px) and (max-width: 1000px) {
+  .category-grid > .category-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    width: calc((100% - 1rem) / 2);
+    justify-self: center;
+  }
 }

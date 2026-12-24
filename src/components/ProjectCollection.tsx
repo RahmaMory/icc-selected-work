@@ -35,7 +35,6 @@ export function ProjectCollection({ category, language, onClose }: {
         <div className="collection-heading">
           <span className="eyebrow">{item.eyebrow}</span>
           <h2 id="collection-title">{item.label}</h2>
-          <p>{category.projects.length} {t.projects}</p>
         </div>
         <div className="collection-controls">
           <button className="control share-button" onClick={share} type="button" title={shareStatus === "copied" ? t.copied : t.share} aria-label={shareStatus === "copied" ? t.copied : t.share}>
