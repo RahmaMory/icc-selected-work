@@ -25,15 +25,18 @@ export function usePortfolioLocation() {
     return () => window.removeEventListener("popstate", sync);
   }, []);
   const setLanguage = (language: Language) => {
+    if (window.location.protocol === "file:") { setLocation({ ...location, language }); return; }
     history.replaceState(history.state, "", updateURL(language, location.category?.id ?? null));
     setLocation(readLocation());
   };
   const open = (categoryId: string) => {
     if (location.category?.id === categoryId) return;
+    if (window.location.protocol === "file:") { setLocation({ ...location, category: categories.find(item => item.id === categoryId) ?? null }); return; }
     history.pushState({ ...history.state, iccCollection: categoryId }, "", updateURL(location.language, categoryId));
     setLocation(readLocation());
   };
   const close = () => {
+    if (window.location.protocol === "file:") { setLocation({ ...location, category: null }); return; }
     if (history.state?.iccCollection === location.category?.id) {
       history.back();
       return;

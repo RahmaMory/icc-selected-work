@@ -1,18 +1,29 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { ArrowUpRight, Check, Link2, X } from "lucide-react";
 import type { Category } from "../data/projects";
 import { categoryText, copy, projectText, selectedProjectsLabel, type Language } from "../data/translations";
 import { ProjectLogo } from "./ProjectLogo";
+import { WhatsAppCTA } from "./MotionLink";
 
-export function ProjectCollection({ category, language, onClose }: {
-  category: Category; language: Language; onClose: () => void;
+export function ProjectCollection({ category, language, paused, origin, onClose }: {
+  category: Category; language: Language; paused: boolean; origin: DOMRect | null; onClose: () => void;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [shareStatus, setShareStatus] = useState<"idle" | "copied" | "fallback">("idle");
   const t = copy[language];
   const item = categoryText(category, language);
-  const shareURL = new URL(window.location.href);
-  shareURL.hash = "";
+  const shareURL = new URL("https://icc-selected-work.vercel.app/");
+  shareURL.searchParams.set("collection", category.id);
+  if (language === "ar") shareURL.searchParams.set("lang", language);
+  const [toast, setToast] = useState(false);
+  const toastTimer = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(toastTimer.current), []);
+  const expandStyle = origin ? {
+    "--origin-top": `${Math.max(0, origin.top)}px`,
+    "--origin-right": `${Math.max(0, window.innerWidth - origin.right)}px`,
+    "--origin-bottom": `${Math.max(0, window.innerHeight - origin.bottom)}px`,
+    "--origin-left": `${Math.max(0, origin.left)}px`,
+  } as CSSProperties : undefined;
   useEffect(() => {
     const element = dialog.current;
     const before = document.body.style.overflow;
@@ -24,11 +35,14 @@ export function ProjectCollection({ category, language, onClose }: {
     try {
       await navigator.clipboard.writeText(shareURL.href);
       setShareStatus("copied");
+      setToast(true);
+      window.clearTimeout(toastTimer.current);
+      toastTimer.current = window.setTimeout(() => setToast(false), 2200);
     } catch {
       setShareStatus("fallback");
     }
   };
-  return <dialog className="collection-dialog" ref={dialog} aria-labelledby="collection-title"
+  return <dialog className="collection-dialog" data-expand={origin && !paused ? "true" : undefined} style={expandStyle} ref={dialog} aria-labelledby="collection-title"
     onCancel={event => { event.preventDefault(); onClose(); }}>
     <div className="collection-panel">
       <header className="collection-header">
@@ -39,7 +53,7 @@ export function ProjectCollection({ category, language, onClose }: {
         </div>
         <div className="collection-controls">
           <button className="control share-button" onClick={share} type="button" title={shareStatus === "copied" ? t.copied : t.share} aria-label={shareStatus === "copied" ? t.copied : t.share}>
-            {shareStatus === "copied" ? <Check size={17}/> : <Link2 size={17}/>}
+            {shareStatus === "copied" ? <Check className="copy-check" size={17}/> : <Link2 size={17}/>}
             <span aria-live="polite">{shareStatus === "copied" ? t.copied : t.share}</span>
           </button>
           <button className="control close-button" type="button" onClick={onClose} aria-label={t.close} title={t.close}>
@@ -65,6 +79,12 @@ export function ProjectCollection({ category, language, onClose }: {
           </a>;
         })}
       </div>
+      <section className="collection-contact">
+        <div><h3>{t.similarTitle}</h3><p>{t.similarText}</p></div>
+        <WhatsAppCTA language={language} paused={paused} sector={item.label}/>
+      </section>
     </div>
+    <div className="collection-mobile-dock"><WhatsAppCTA language={language} paused={paused} sector={item.label}/></div>
+    {toast && <div className="copy-toast" role="status"><Check size={18}/>{t.copied}</div>}
   </dialog>;
 }

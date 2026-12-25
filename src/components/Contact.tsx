@@ -1,16 +1,16 @@
-import { ArrowUpRight, Globe2, MessageCircle, Phone, Pause, Play } from "lucide-react";
+import { ArrowUpRight, Globe2, Phone, Pause, Play } from "lucide-react";
 import { copy, type Language } from "../data/translations";
+import { ProjectSelector } from "./ProjectSelector";
 export function Contact({language, paused, systemReduced, onToggle}: {language: Language; paused: boolean; systemReduced: boolean; onToggle: () => void}) {
   const t = copy[language];
   return <>
-    <section className="contact-band wrap">
-      <div><h2>{t.contact}</h2><p>{t.contactText}</p></div>
-      <div className="contact-actions">
-        <a className="contact-primary" href={`https://wa.me/201034250425?text=${encodeURIComponent(t.whatsappMessage)}`} target="_blank" rel="noopener noreferrer">
-          <MessageCircle size={19}/>{t.whatsapp}<ArrowUpRight size={18}/>
-        </a>
+    <section className="contact-band wrap" id="start-project" aria-labelledby="start-project-title">
+      <div className="contact-intro">
+        <h2 id="start-project-title">{t.contact}</h2>
+        <p>{t.contactText}</p>
         <a className="control contact-phone" href="tel:+201034250425"><Phone size={17}/><span dir="ltr">+20 10 34250425</span></a>
       </div>
+      <ProjectSelector language={language} paused={paused}/>
     </section>
     <footer className="site-footer wrap">
       <span>© {new Date().getFullYear()} ICC — IO Code Company</span>

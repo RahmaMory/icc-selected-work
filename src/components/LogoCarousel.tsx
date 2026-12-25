@@ -16,11 +16,14 @@ export function LogoCarousel({ category, index, paused }: { category: Category; 
   const count = category.projects.length;
   const slides = count > 0 ? [...category.projects, category.projects[0]] : [];
   const animationName = "icc-slide-" + category.id;
-  // Hold each brand for 2.5s, then slide for 0.7s. Stagger the cards, not the logos.
-  const step = 3.2;
+  // A readable brand hold, followed by a fluid 800ms right-to-left transition.
+  const holdSeconds = 3.0;
+  const step = 3.8;
+  const delay = index * 0.39;
+  const isRunning = !paused && visible;
   const keyframes = Array.from({length: count}, (_, i) => {
     const start = i * 100 / count;
-    const hold = (i + 2.5 / step) * 100 / count;
+    const hold = (i + holdSeconds / step) * 100 / count;
     return `${start}% , ${hold}% { transform: translate3d(-${i * 100}%,0,0) }`;
   }).join("\n") + `\n100% { transform: translate3d(-${count * 100}%,0,0) }`;
   return (
@@ -29,13 +32,18 @@ export function LogoCarousel({ category, index, paused }: { category: Category; 
       <span className="logo-track" style={{
         animationName: count > 0 ? animationName : "none",
         animationDuration: `${count * step}s`,
-        animationDelay: `${index * 0.48}s`,
-        animationPlayState: paused || !visible ? "paused" : "running",
+        animationDelay: `${delay}s`,
+        animationPlayState: isRunning ? "running" : "paused",
       }}>
         {slides.map((project, index) => <span className="logo-slide" key={project.id + index}>
           <ProjectLogo project={project} decorative eager={index === 0}/>
         </span>)}
       </span>
+      <span className="logo-light-sweep" style={{
+        animationDuration: `${step}s`,
+        animationDelay: `${delay}s`,
+        animationPlayState: isRunning ? "running" : "paused",
+      }}/>
     </span>
   );
 }

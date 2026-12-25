@@ -9,10 +9,14 @@ export const copy = {
     explore: "Explore collection", close: "Close", share: "Share collection", copied: "Link copied",
     copyFallback: "Copy this collection link", visit: "Explore project", openProject: "opens project in a new tab",
     contact: "Let's build something.", contactText: "Talk to ICC about your next digital project.",
-    call: "Call", whatsapp: "WhatsApp", whatsappMessage: "Hello ICC team, I’ve explored your portfolio and would like to discuss a digital project for my business. Could we arrange a consultation?", company: "Explore ICC", pause: "Pause", play: "Play",
+    discussProject: "Discuss your project", similarProject: "Discuss a similar project", similarTitle: "Have a similar business?", similarText: "Let’s discuss the right digital solution for your business.", call: "Call", whatsapp: "WhatsApp", whatsappMessage: "Hello ICC team, I’ve explored your portfolio and would like to discuss a digital project for my business. Could we arrange a consultation?", company: "Explore ICC", pause: "Pause", play: "Play",
     pauseMotion: "Pause all animations", playMotion: "Resume animations", systemReduced: "Reduced motion · Device setting",
     backToTop: "ICC Selected Work — back to top", switchLanguage: "عرض باللغة العربية",
     choose: "Select a project to explore its website or demo.",
+    startProject: "Start a project", projectQuestion: "What would you like to build?",
+    projectHint: "Choose an option, or contact us directly.", projectSend: "Continue on WhatsApp",
+    notSureMessage: "I’d appreciate your advice on the right digital solution for my business.",
+
   },
   ar: {
     selected: "مختارات", work: "من أعمالنا", brand: "مختارات من أعمالنا",
@@ -23,10 +27,15 @@ export const copy = {
     explore: "استكشف المجموعة", close: "إغلاق", share: "مشاركة المجموعة", copied: "تم نسخ الرابط",
     copyFallback: "انسخ رابط المجموعة", visit: "استكشف المشروع", openProject: "يفتح المشروع في تبويب جديد",
     contact: "لنبدأ مشروعًا جديدًا.", contactText: "تواصل مع ICC لمناقشة مشروعك الرقمي القادم.",
-    call: "اتصال", whatsapp: "واتساب", whatsappMessage: "مرحبًا فريق ICC، اطلعت على أعمالكم وأرغب في مناقشة مشروع رقمي لنشاطي التجاري. هل يمكننا ترتيب موعد لمناقشة التفاصيل؟", company: "تعرّف على ICC", pause: "إيقاف", play: "تشغيل",
+    discussProject: "ناقش مشروعك معنا", similarProject: "ناقش مشروعًا مشابهًا", similarTitle: "هل لديك نشاط مشابه؟", similarText: "لنتناقش حول الحل الرقمي المناسب لنشاطك.", call: "اتصال", whatsapp: "واتساب", whatsappMessage: "مرحبًا فريق ICC، اطلعت على أعمالكم وأرغب في مناقشة مشروع رقمي لنشاطي التجاري. هل يمكننا ترتيب موعد لمناقشة التفاصيل؟", company: "تعرّف على ICC", pause: "إيقاف", play: "تشغيل",
     pauseMotion: "إيقاف جميع الحركات", playMotion: "استئناف الحركات", systemReduced: "تقليل الحركة · إعداد الجهاز",
     backToTop: "ICC — العودة إلى الأعلى", switchLanguage: "View in English",
     choose: "اختر مشروعًا لاستكشاف الموقع أو النسخة التجريبية.",
+    startProject: "ابدأ مشروعك", projectQuestion: "ماذا ترغب في تطويره؟",
+    projectHint: "اختر نوع المشروع أو تواصل معنا مباشرة.",
+    projectSend: "تواصل عبر واتساب",
+    notSureMessage: "أرغب في الحصول على اقتراحكم للحل الرقمي المناسب لنشاطي.",
+
   },
 } as const;
 const categoriesAR: Record<string, { label: string; eyebrow: string }> = {
