@@ -37,6 +37,17 @@ Update the absolute social preview URL in `index.html` if the production hostnam
 - Event-driven pointer grid, magnetic CTAs, touch ripple, and card-to-collection transitions.
 - Optional bilingual project-type selection and service-specific WhatsApp draft messages.
 - Mobile contact dock; industry-specific WhatsApp links in collections.
-- No added runtime dependencies. Respects hover, offscreen state, document visibility, and reduced-motion preferences.
+- Motion uses no extra animation dependencies. Respects hover, offscreen state, document visibility, and reduced-motion preferences.
 
 Run `npm ci`, then `npm run dev` for local development. Run `npm run build` to validate the production bundle.
+
+## Private analytics
+
+The Vercel Web Analytics SDK is integrated for production at `https://icc-selected-work.vercel.app/` only. The project owner must enable Web Analytics in the Vercel project settings and deploy the new commit. The home screen and real collection screens are counted as separate page views; development and preview builds do not send data. Query strings and fragments are excluded.
+
+The current Hobby plan supports basic page/visitor/device analytics, but not custom events. No plan change is needed for that basic analytics. For detailed interaction analytics, create a separate GA4 Web data stream for this portfolio, set `VITE_GA4_MEASUREMENT_ID` to its `G-...` ID in the production environment, and redeploy. There is no example/placeholder property configured in the source. Disable automatic enhanced-measurement events that would duplicate manual page views or outbound clicks when configuring the stream. Detailed events are opt-in and the bilingual privacy preferences control is shown only when a valid GA4 ID is configured.
+
+- `collection_open`, `project_open`, `project_type_select`
+- `whatsapp_click`, `phone_click`, `start_project_click`, `collection_share`
+
+Events carry internal category, project and service identifiers, language, and placement where applicable. Message contents, phone numbers and arbitrary query strings are not sent by the custom event implementation. A WhatsApp click is not proof the message was sent. Reports are viewed in the authorized provider dashboards, not in the public portfolio.

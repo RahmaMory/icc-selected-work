@@ -379,3 +379,11 @@ svg { flex: none; }
   .project-option .option-icon { width: 17px; height: 17px; }
   .project-option .option-check { width: 15px; height: 15px; }
 }
+
+/* Optional GA4 consent, present only once a valid company property has been configured. */
+.analytics-notice { position: fixed; z-index: 20; inset-inline-end: var(--pad); bottom: calc(.75rem + env(safe-area-inset-bottom)); max-width: 360px; width: calc(100% - 2 * var(--pad)); padding: .85rem; background: #101a27; border: 1px solid var(--line); border-radius: .8rem; color: var(--text); box-shadow: 0 8px 24px #0008; }
+.analytics-notice p { margin: 0 0 .75rem; font-size: .84rem; line-height: 1.5; }
+.analytics-notice-actions { display: flex; gap: .5rem; }
+.analytics-notice-actions > button { flex: 1; min-height: 44px; }
+@media (max-width:720px) { .analytics-notice { bottom: calc(5.4rem + env(safe-area-inset-bottom)); } }
+@media (max-width:520px) { .footer-actions:has(.analytics-preference) { grid-template-columns: minmax(0,1fr) auto; } .analytics-preference { grid-column: 1 / -1; } }

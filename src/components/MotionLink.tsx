@@ -1,6 +1,7 @@
 import { useRef, type ComponentProps, type PointerEvent } from "react";
 import { ArrowUpRight, Send } from "lucide-react";
 import { copy, type Language } from "../data/translations";
+import { trackPortfolioEvent } from "../analytics";
 
 type MotionLinkProps = ComponentProps<"a"> & { paused?: boolean; send?: boolean };
 export function MotionLink({ paused = false, send = false, className = "", children, onClick, ...props }: MotionLinkProps) {
@@ -26,13 +27,14 @@ export function MotionLink({ paused = false, send = false, className = "", child
     }}>{children}</a>;
 }
 
-export function WhatsAppCTA({ language, paused, sector, className = "", messageOverride, label }: { language: Language; paused: boolean; sector?: string; className?: string; messageOverride?: string; label?: string }) {
+export function WhatsAppCTA({ language, paused, sector, className = "", messageOverride, label, sectorId, projectType = "unspecified", placement }: { language: Language; paused: boolean; sector?: string; className?: string; messageOverride?: string; label?: string; sectorId?: string; projectType?: "website" | "app" | "store" | "system" | "other" | "unspecified"; placement: "selector" | "mobile_dock" | "collection" | "collection_mobile" }) {
   const t = copy[language];
   const message = sector
     ? (language === "ar" ? `مرحبًا فريق ICC، اطلعت على أعمالكم في قطاع ${sector} وأرغب في مناقشة مشروع رقمي مشابه لنشاطي. هل يمكننا ترتيب موعد لمناقشة التفاصيل؟` : `Hello ICC team, I've explored your ${sector} collection and would like to discuss a similar digital project for my business. Could we arrange a consultation?`)
     : t.whatsappMessage;
   return <MotionLink paused={paused} send className={`contact-primary ${className}`}
-    href={`https://wa.me/201034250425?text=${encodeURIComponent(messageOverride ?? message)}`} target="_blank" rel="noopener noreferrer">
+    href={`https://wa.me/201034250425?text=${encodeURIComponent(messageOverride ?? message)}`} target="_blank" rel="noopener noreferrer"
+    onClick={() => trackPortfolioEvent("whatsapp_click", { language, industry: sectorId, project_type: projectType, placement })}>
     <Send className="send-motion" size={19} aria-hidden="true"/>{label ?? (sector ? t.similarProject : t.discussProject)}<ArrowUpRight size={17} aria-hidden="true"/>
   </MotionLink>;
 }

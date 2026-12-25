@@ -4,6 +4,7 @@ import type { Category } from "../data/projects";
 import { categoryText, copy, projectText, selectedProjectsLabel, type Language } from "../data/translations";
 import { ProjectLogo } from "./ProjectLogo";
 import { WhatsAppCTA } from "./MotionLink";
+import { trackPortfolioEvent } from "../analytics";
 
 export function ProjectCollection({ category, language, paused, origin, onClose }: {
   category: Category; language: Language; paused: boolean; origin: DOMRect | null; onClose: () => void;
@@ -35,6 +36,7 @@ export function ProjectCollection({ category, language, paused, origin, onClose 
     try {
       await navigator.clipboard.writeText(shareURL.href);
       setShareStatus("copied");
+      trackPortfolioEvent("collection_share", { language, industry: category.id });
       setToast(true);
       window.clearTimeout(toastTimer.current);
       toastTimer.current = window.setTimeout(() => setToast(false), 2200);
@@ -69,7 +71,8 @@ export function ProjectCollection({ category, language, paused, origin, onClose 
         {category.projects.map(project => {
           const details = projectText(project, language);
           return <a className="project-card" key={project.id} href={project.url} target="_blank"
-            rel="noopener noreferrer" aria-label={`${details.name} — ${t.openProject}`}>
+            rel="noopener noreferrer" aria-label={`${details.name} — ${t.openProject}`}
+            onClick={() => trackPortfolioEvent("project_open", { language, industry: category.id, project_id: project.id })}>
             <div className="project-visual"><ProjectLogo project={project}/></div>
             <div className="project-info">
               <div><h3 dir="auto">{details.name}</h3><p>{details.descriptor}</p></div>
@@ -81,10 +84,10 @@ export function ProjectCollection({ category, language, paused, origin, onClose 
       </div>
       <section className="collection-contact">
         <div><h3>{t.similarTitle}</h3><p>{t.similarText}</p></div>
-        <WhatsAppCTA language={language} paused={paused} sector={item.label}/>
+        <WhatsAppCTA language={language} paused={paused} sector={item.label} sectorId={category.id} placement="collection"/>
       </section>
     </div>
-    <div className="collection-mobile-dock"><WhatsAppCTA language={language} paused={paused} sector={item.label}/></div>
+    <div className="collection-mobile-dock"><WhatsAppCTA language={language} paused={paused} sector={item.label} sectorId={category.id} placement="collection_mobile"/></div>
     {toast && <div className="copy-toast" role="status"><Check size={18}/>{t.copied}</div>}
   </dialog>;
 }

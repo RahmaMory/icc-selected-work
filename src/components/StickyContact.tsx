@@ -23,6 +23,6 @@ export function StickyContact({ language, paused, hidden }: { language: Language
   }, []);
   const visible = show && !hidden;
   return <div className={`mobile-contact-dock ${visible ? "is-visible" : ""}`} inert={!visible} aria-hidden={!visible}>
-    <WhatsAppCTA language={language} paused={paused}/>
+    <WhatsAppCTA language={language} paused={paused} placement="mobile_dock"/>
   </div>;
 }

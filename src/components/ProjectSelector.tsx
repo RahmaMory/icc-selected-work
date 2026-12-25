@@ -2,6 +2,7 @@ import { useId, useState } from "react";
 import { Globe, Smartphone, ShoppingBag, LayoutDashboard, Sparkles, Check } from "lucide-react";
 import { copy, type Language } from "../data/translations";
 import { WhatsAppCTA } from "./MotionLink";
+import { trackPortfolioEvent } from "../analytics";
 
 const services = [
   { id: "website", icon: Globe, en: "Website", ar: "موقع إلكتروني", enPhrase: "a website", arPhrase: "موقع إلكتروني" },
@@ -28,13 +29,13 @@ export function ProjectSelector({ language, paused }: { language: Language; paus
       <p className="selector-hint" id={groupId + "-hint"}>{t.projectHint}</p>
       <div className="option-grid" aria-describedby={groupId + "-hint"}>
         {services.map(({id, icon: Icon, ...service}) => <label key={id} className={`project-option${selected === id ? " is-selected" : ""}`}>
-          <input type="radio" name={groupId} value={id} checked={selected === id} onChange={() => setSelected(id)}/>
+          <input type="radio" name={groupId} value={id} checked={selected === id} onChange={() => { setSelected(id); trackPortfolioEvent("project_type_select", { language, project_type: id, placement: "selector" }); }}/>
           <Icon className="option-icon" size={19} aria-hidden="true"/>
           <span>{service[language]}</span>
           <span className="option-check" aria-hidden="true">{selected === id && <Check size={13}/>}</span>
         </label>)}
       </div>
     </fieldset>
-    <WhatsAppCTA language={language} paused={paused} messageOverride={message} label={t.projectSend} className="selector-cta"/>
+    <WhatsAppCTA language={language} paused={paused} messageOverride={message} label={t.projectSend} className="selector-cta" placement="selector" projectType={service?.id ?? "unspecified"}/>
   </div>;
 }

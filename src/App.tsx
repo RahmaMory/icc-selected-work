@@ -11,6 +11,7 @@ import { Contact } from "./components/Contact";
 import { MagnetGrid } from "./components/MagnetGrid";
 import { MotionLink } from "./components/MotionLink";
 import { StickyContact } from "./components/StickyContact";
+import { trackPortfolioScreen, trackPortfolioEvent } from "./analytics";
 
 export default function App() {
   const { language, category, setLanguage, open, close } = usePortfolioLocation();
@@ -27,6 +28,7 @@ export default function App() {
     document.documentElement.classList.toggle("motion-paused", paused);
   }, [language, paused]);
   useEffect(() => { if (paused) setIntroActive(false); }, [paused]);
+  useEffect(() => trackPortfolioScreen(category?.id, language), [category?.id, language]);
   useEffect(() => {
     if (!category && hadCollection.current) trigger.current?.focus({ preventScroll: true });
     hadCollection.current = Boolean(category);
@@ -57,7 +59,7 @@ export default function App() {
           <p>{t.intro}</p>
           <div className="hero-actions">
             <MotionLink className="primary-button" href="#collections" paused={paused}>{t.browse}<ArrowDown size={18}/></MotionLink>
-            <a className="hero-project-link" href="#start-project">{t.startProject}<ArrowUpRight size={16}/></a>
+            <a className="hero-project-link" href="#start-project" onClick={() => trackPortfolioEvent("start_project_click", { language, placement: "hero" })}>{t.startProject}<ArrowUpRight size={16}/></a>
           </div>
         </div>
         <div className="mobile-stats"><strong>{totalProjects}</strong> {t.projects} <span>·</span> <strong>{categories.length}</strong> {t.sectors}</div>
