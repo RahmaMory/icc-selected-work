@@ -255,7 +255,28 @@ svg { flex: none; }
 .card-touch-ripple { position: absolute; width: 18px; height: 18px; border-radius: 50%; translate: -50% -50%; background: #5abbff66; z-index: 2; pointer-events: none; animation: touch-ripple .48s ease-out both; }
 @keyframes touch-ripple { from { scale: 0; opacity: .8; } to { scale: 50; opacity: 0; } }
 .card-reveal { animation: card-reveal-in .42s cubic-bezier(.2,.8,.2,1) backwards; }
+.card-reveal-settled { animation: none !important; }
 @keyframes card-reveal-in { from { opacity: .58; transform: translateY(13px); } to { opacity: 1; transform: none; } }
+/* Mobile: reveal each card from the right as it enters the viewport.
+   Independent translate preserves the existing touch-scale and ripple. */
+@media (max-width: 720px) and (prefers-reduced-motion: no-preference) {
+  .collections { overflow-x: clip; }
+  html:not(.motion-paused) .category-grid[data-mobile-reveal] > .category-card:not(.card-reveal):not(:focus-visible) {
+    opacity: .16;
+    translate: 28px 0;
+  }
+  html:not(.motion-paused) .category-card.card-reveal {
+    animation-name: card-reveal-mobile;
+    animation-duration: .44s;
+    animation-delay: var(--mobile-reveal-delay, 0ms) !important;
+    animation-timing-function: cubic-bezier(.22,.75,.2,1);
+  }
+  html:not(.motion-paused) .category-card.card-reveal:focus-visible { animation: none; }
+}
+@keyframes card-reveal-mobile {
+  from { opacity: .16; translate: 28px 0; }
+  to { opacity: 1; translate: 0 0; }
+}
 .collection-dialog[data-expand="true"][open] { animation: expand-collection .36s cubic-bezier(.22,.8,.2,1) both; }
 .collection-dialog[data-expand="true"][open]::backdrop { animation: expand-backdrop .36s ease-out both; }
 @keyframes expand-collection {

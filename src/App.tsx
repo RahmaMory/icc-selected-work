@@ -4,6 +4,7 @@ import { categories, totalProjects } from "./data/projects";
 import { copy } from "./data/translations";
 import { useMotionPreference } from "./hooks/useMotionPreference";
 import { usePortfolioLocation } from "./hooks/usePortfolioLocation";
+import { useCardReveal } from "./hooks/useCardReveal";
 import { Header } from "./components/Header";
 import { CategoryCard } from "./components/CategoryCard";
 import { ProjectCollection } from "./components/ProjectCollection";
@@ -19,6 +20,8 @@ export default function App() {
   const [introActive, setIntroActive] = useState(!paused);
   const [origin, setOrigin] = useState<DOMRect | null>(null);
   const trigger = useRef<HTMLButtonElement | null>(null);
+  const categoryGrid = useRef<HTMLDivElement | null>(null);
+  useCardReveal(categoryGrid, paused);
   const hadCollection = useRef(false);
   const t = copy[language];
   useLayoutEffect(() => {
@@ -33,17 +36,6 @@ export default function App() {
     if (!category && hadCollection.current) trigger.current?.focus({ preventScroll: true });
     hadCollection.current = Boolean(category);
   }, [category]);
-  useEffect(() => {
-    if (paused || !("IntersectionObserver" in window)) return;
-    const observer = new IntersectionObserver(entries => {
-      for (const entry of entries) if (entry.isIntersecting) {
-        entry.target.classList.add("card-reveal");
-        observer.unobserve(entry.target);
-      }
-    }, { threshold: .12 });
-    document.querySelectorAll(".category-card:not(.card-reveal)").forEach(card => observer.observe(card));
-    return () => observer.disconnect();
-  }, [paused]);
   return <div className="site-shell" id="top">
     <Header language={language} onLanguage={setLanguage}/>
     <main>
@@ -67,7 +59,7 @@ export default function App() {
       </section>
       <section className="collections wrap" id="collections" aria-labelledby="collections-title">
         <div className="section-heading"><h2 id="collections-title">{t.collections}</h2><p>{t.collectionIntro}</p></div>
-        <div className="category-grid">
+        <div className="category-grid" ref={categoryGrid}>
           {categories.map((item, index) => <CategoryCard key={item.id} category={item} index={index} language={language}
             paused={paused || hidden || !!category} onOpen={(selected, element) => { trigger.current = element; setOrigin(element.getBoundingClientRect()); open(selected.id); }}/>)}
         </div>
