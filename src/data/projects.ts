@@ -3,6 +3,7 @@ export type Project = {
   name: string;
   url: string;
   image: string;
+  coverImage?: string;
   descriptor: string;
   initials: string;
 };
@@ -16,6 +17,15 @@ export type Category = {
 };
 
 export const categories: Category[] = [
+  {
+    id: "automotive",
+    label: "Automotive & Mobility",
+    eyebrow: "Cars · Digital Platforms",
+    accent: "#ffb45e",
+    projects: [
+      { id: "car-drive-eg", name: "Car Drive EG", url: "https://eg-drive.vercel.app/", image: "/assets/car-drive-eg.webp", coverImage: "/assets/car-drive-eg-banner.webp", descriptor: "Automotive digital experience", initials: "EG" },
+    ],
+  },
   {
     id: "food-hospitality",
     label: "Food & Hospitality",

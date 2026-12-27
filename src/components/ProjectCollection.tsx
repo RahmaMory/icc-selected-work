@@ -70,7 +70,7 @@ export function ProjectCollection({ category, language, paused, origin, onClose 
       <div className="project-grid" data-count={category.projects.length}>
         {category.projects.map(project => {
           const details = projectText(project, language);
-          return <a className="project-card" key={project.id} href={project.url} target="_blank"
+          return <a className="project-card" data-project={project.id} key={project.id} href={project.url} target="_blank"
             rel="noopener noreferrer" aria-label={`${details.name} — ${t.openProject}`}
             onClick={() => trackPortfolioEvent("project_open", { language, industry: category.id, project_id: project.id })}>
             <div className="project-visual"><ProjectLogo project={project}/></div>

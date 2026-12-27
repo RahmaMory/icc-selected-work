@@ -17,7 +17,7 @@ export function CategoryCard({ category, index, language, paused, onOpen }: {
   useEffect(() => {
     if (paused) setRipple(null);
   }, [paused]);
-  return <button type="button" className="category-card" style={{ animationDelay: `${(index % 3) * 70}ms` }}
+  return <button type="button" className="category-card" data-category={category.id} style={{ animationDelay: `${(index % 3) * 70}ms` }}
     aria-haspopup="dialog"
     onPointerMove={event => {
       if (paused || event.pointerType !== "mouse") return;

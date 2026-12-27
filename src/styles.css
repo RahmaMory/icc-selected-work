@@ -227,7 +227,11 @@ svg { flex: none; }
 
 /* Keep incomplete collection rows centered without oversized cards. */
 @media (min-width: 1001px) {
-  .category-grid > .category-card:last-child:nth-child(3n + 1) { grid-column: 2; }
+  .category-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .category-grid > .category-card { grid-column: span 2; }
+  .category-grid > .category-card:last-child:nth-child(3n + 1) { grid-column: 3 / span 2; }
+  .category-grid > .category-card:nth-last-child(2):nth-child(3n + 1) { grid-column: 2 / span 2; }
+  .category-grid > .category-card:last-child:nth-child(3n + 2) { grid-column: 4 / span 2; }
 }
 @media (min-width: 521px) and (max-width: 1000px) {
   .category-grid > .category-card:last-child:nth-child(odd) {
@@ -408,3 +412,14 @@ svg { flex: none; }
 .analytics-notice-actions > button { flex: 1; min-height: 44px; }
 @media (max-width:720px) { .analytics-notice { bottom: calc(5.4rem + env(safe-area-inset-bottom)); } }
 @media (max-width:520px) { .footer-actions:has(.analytics-preference) { grid-template-columns: minmax(0,1fr) auto; } .analytics-preference { grid-column: 1 / -1; } }
+ 
+/* Full-width landscape cover in normal-size category cards.
+   Keep the original portrait visible inside its collection. */
+.category-card[data-category="automotive"] .logo-slide { padding: 0; }
+.category-card[data-category="automotive"] .logo-carousel { background: #090d12; }
+.logo-frame--cover img { object-fit: contain; object-position: center; }
+.project-card[data-project="car-drive-eg"] .project-visual {
+  aspect-ratio: auto;
+  height: clamp(230px, 45svh, 330px);
+  padding: .4rem;
+}

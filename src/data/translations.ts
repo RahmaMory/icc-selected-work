@@ -39,6 +39,7 @@ export const copy = {
   },
 } as const;
 const categoriesAR: Record<string, { label: string; eyebrow: string }> = {
+  automotive: { label: "السيارات والتنقل", eyebrow: "سيارات · منصات رقمية" },
   "food-hospitality": { label: "المطاعم والضيافة", eyebrow: "مطاعم · مقاهٍ · حلويات · خدمات ضيافة" },
   "retail-commerce": { label: "التجزئة والتجارة", eyebrow: "بقالة · تجارة إلكترونية" },
   education: { label: "التعليم والتدريب", eyebrow: "أكاديميات · دورات · تقنيات التعليم" },
@@ -48,6 +49,7 @@ const categoriesAR: Record<string, { label: string; eyebrow: string }> = {
   "games-interactive": { label: "الألعاب والتفاعل", eyebrow: "ألعاب جماعية · ألعاب ورق" },
 };
 const projectsAR: Record<string, { name: string; descriptor: string }> = {
+  "car-drive-eg": { name: "Car Drive EG", descriptor: "تجربة رقمية في قطاع السيارات" },
   "la-rotunda": { name: "La Rotunda", descriptor: "منصة مطعم متكاملة" },
   bunzzz: { name: "BUNZZZ", descriptor: "تجربة طلب الطعام" },
   taiba: { name: "مطعم طيبة", descriptor: "قائمة طعام رقمية وسلة طلبات" },
